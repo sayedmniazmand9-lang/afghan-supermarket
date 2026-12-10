@@ -1,0 +1,194 @@
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            color: #222;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #198754;
+        }
+
+        p {
+            color: #666;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #198754;
+            border-color: #198754;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #146c43;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        #orderResult {
+            display: none;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            background: #e8f5e9;
+            color: #198754;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.confirmed {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .status.preparing {
+            background: #e2d9f3;
+            color: #59359a;
+        }
+
+        .status.out-for-delivery {
+            background: #cff4fc;
+            color: #055160;
+        }
+
+        .status.delivered {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status.cancelled {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .order-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            overflow-wrap: anywhere;
+        }
+
+        .order-progress {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .progress-step {
+            flex: 1;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .progress-step span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            margin: 0 auto 8px;
+            border-radius: 50%;
+            background: #ddd;
+            color: white;
+            font-weight: bold;
+        }
+
+        .progress-step.completed span,
+        .progress-step.active span {
+            background: #198754;
+        }
+
+        .progress-step.active {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .progress-step p {
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        #copyOrderBtn {
+            width: auto;
+            padding: 10px 18px;
+            margin: 5px 0 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 20px;
+            }
+
+            .progress-step {
+                font-size: 10px;
+            }
+
+            .progress-step span {
+                width: 25px;
+                height: 25px;
+            }
+
+            .progress-step p {
+                font-size: 10px;
+            }
+        }
+    

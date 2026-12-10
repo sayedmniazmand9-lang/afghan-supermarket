@@ -1,0 +1,687 @@
+/* =====================================
+   Afghan Supermarket - Main Stylesheet
+===================================== */
+
+
+/* =====================================
+   Global Settings
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f5;
+    color: #222;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    background: #146b3a;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #0d4e29;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f0c419;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   Header
+===================================== */
+
+header {
+    background: #146b3a;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+header select {
+    padding: 9px 12px;
+    border-radius: 5px;
+    border: none;
+    background: white;
+    color: #222;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   Hero Section
+===================================== */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: white;
+}
+
+.hero h1 {
+    color: #146b3a;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.hero h3 {
+    color: #146b3a;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   Products Section
+===================================== */
+
+.products-section {
+    padding: 60px 6%;
+    text-align: center;
+}
+
+.products-section h2,
+.cart-section h2 {
+    color: #146b3a;
+    margin-bottom: 15px;
+}
+
+.products-section > p {
+    color: #666;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.product-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 12px 0;
+    color: #146b3a;
+}
+
+.product-card p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.product-card button {
+    margin-top: auto;
+    width: 100%;
+}
+
+
+/* =====================================
+   Category Filter
+===================================== */
+
+.category-filter {
+    background: white;
+    width: 100%;
+    margin: 30px 0;
+    padding: 40px 6%;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+
+    display: block;
+    text-align: center;
+}
+
+.category-filter h2 {
+    color: #146b3a;
+    margin-bottom: 20px;
+}
+
+.category-filter label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.category-filter select {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    color: #222;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   Shopping Cart
+===================================== */
+
+.cart-section {
+    padding: 40px 6%;
+    background: white;
+    margin: 30px 6%;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.cart-section h2 {
+    margin-bottom: 20px;
+}
+
+#cartItems {
+    margin-top: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+}
+
+.cart-item > span:first-child {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.cart-item button {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    padding: 5px 12px;
+    font-size: 18px;
+}
+
+.cart-section h3 {
+    margin: 20px 0;
+    color: #146b3a;
+}
+
+#cartTotal {
+    font-weight: bold;
+}
+
+
+/* =====================================
+   Checkout Section
+===================================== */
+
+.checkout-section {
+    background: white;
+    margin: 30px 6%;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-section h2 {
+    color: #146b3a;
+    margin-bottom: 20px;
+}
+
+.checkout-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkout-section label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.checkout-section input,
+.checkout-section select,
+.checkout-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    background: white;
+    color: #222;
+}
+
+.checkout-section input:focus,
+.checkout-section select:focus,
+.checkout-section textarea:focus {
+    border-color: #146b3a;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(20, 107, 58, 0.12);
+}
+
+.checkout-section textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#placeOrderBtn {
+    margin-top: 10px;
+    width: 100%;
+}
+
+
+/* =====================================
+   Delivery Information
+===================================== */
+
+#deliveryLabel {
+    color: #146b3a;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+
+/* =====================================
+   Success Modal
+===================================== */
+
+.success-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.success-content {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.success-content h2 {
+    color: #198754;
+    margin-bottom: 15px;
+}
+
+.success-content p {
+    margin-bottom: 12px;
+}
+
+#successOrderId {
+    font-weight: bold;
+    color: #198754;
+    overflow-wrap: anywhere;
+    margin: 15px 0;
+    padding: 10px;
+    background: #f0f8f2;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   Success Modal Buttons
+===================================== */
+
+#copySuccessOrderBtn,
+#continueShoppingBtn,
+#whatsappOrderBtn,
+#printReceiptBtn,
+#downloadReceiptBtn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#copySuccessOrderBtn {
+    background: #198754;
+}
+
+#copySuccessOrderBtn:hover {
+    background: #146b3a;
+}
+
+#whatsappOrderBtn {
+    background: #25d366;
+}
+
+#whatsappOrderBtn:hover {
+    background: #128c4a;
+}
+
+#printReceiptBtn {
+    background: #0d6efd;
+}
+
+#printReceiptBtn:hover {
+    background: #084298;
+}
+
+#downloadReceiptBtn {
+    background: #6c757d;
+}
+
+#downloadReceiptBtn:hover {
+    background: #565e64;
+}
+
+#continueShoppingBtn {
+    background: #343a40;
+}
+
+#continueShoppingBtn:hover {
+    background: #212529;
+}
+
+
+/* =====================================
+   Footer
+===================================== */
+
+footer {
+    background: #146b3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* =====================================
+   RTL Support - Pashto and Dari
+===================================== */
+
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+html[dir="rtl"] nav {
+    flex-direction: row;
+}
+
+html[dir="rtl"] .category-filter label {
+    margin-right: 0;
+}
+
+html[dir="rtl"] .checkout-section input,
+html[dir="rtl"] .checkout-section select,
+html[dir="rtl"] .checkout-section textarea {
+    text-align: right;
+}
+
+html[dir="rtl"] .cart-item {
+    direction: rtl;
+}
+
+html[dir="rtl"] .quantity-controls {
+    direction: ltr;
+}
+
+
+/* =====================================
+   Responsive Design - Tablets
+===================================== */
+
+@media (max-width: 900px) {
+    header {
+        padding: 18px 4%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .products-section {
+        padding: 45px 4%;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+        gap: 18px;
+    }
+
+    .cart-section,
+    .checkout-section {
+        margin: 25px 4%;
+    }
+}
+
+
+/* =====================================
+   Responsive Design - Mobile
+===================================== */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .products-section {
+        padding: 40px 12px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-card img {
+        height: 125px;
+    }
+
+    .product-card h3 {
+        font-size: 16px;
+    }
+
+    .product-card p {
+        font-size: 14px;
+    }
+
+    .product-card button {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .category-filter {
+        margin: 20px 0;
+        padding: 25px 15px;
+    }
+
+    .category-filter select {
+        width: 100%;
+    }
+
+    .cart-section,
+    .checkout-section {
+        margin: 20px 12px;
+        padding: 20px 15px;
+    }
+
+    .cart-item {
+        align-items: flex-start;
+    }
+
+    .quantity-controls {
+        gap: 8px;
+    }
+
+    .success-content {
+        padding: 25px 15px;
+    }
+
+    footer {
+        padding: 20px 12px;
+    }
+}
+
+
+/* =====================================
+   Very Small Mobile Screens
+===================================== */
+
+@media (max-width: 360px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 190px;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+}

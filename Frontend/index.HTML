@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Afghan Supermarket - Shop online for groceries, fresh products, and household essentials in Afghanistan."
+    >
+
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Afghan Supermarket</title>
+
+    <link rel="stylesheet" href="Style.CSS">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            Afghan Supermarket
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="#" id="homeLink">Home</a>
+            <a href="#products" id="productsLink">Products</a>
+            <a href="#categories" id="categoriesLink">Categories</a>
+            <a href="#contact" id="contactLink">Contact</a>
+            <a href="track-order.html" id="trackLink">Track Order</a>
+        </nav>
+
+        <select id="language" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="ps">پښتو</option>
+            <option value="fa">دری</option>
+        </select>
+    </header>
+
+    <main>
+
+        <!-- Welcome Section -->
+        <section class="hero">
+            <h1 id="heading">
+                Welcome to Afghan Supermarket
+            </h1>
+
+            <p id="description">
+                Your local supermarket, now online!
+                Order your favorite products from home.
+            </p>
+
+            <h3 id="delivery">
+                FREE DELIVERY
+            </h3>
+
+            <button type="button" id="shopBtn">
+                Shop Now
+            </button>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="products">
+
+            <h2 id="productHeading">
+                Our Products
+            </h2>
+
+            <p id="productDescription">
+                Choose your favorite products
+            </p>
+
+            <!-- Products Grid: Pictures appear first -->
+            <div
+                class="products-grid"
+                id="productsGrid"
+                aria-live="polite"
+            >
+                <!-- Products are loaded from the database -->
+            </div>
+
+            <!-- Categories Section: Below Product Pictures -->
+            <section class="category-filter" id="categories">
+
+                <h2 id="categoryHeading">
+                    Shop by Category
+                </h2>
+
+                <label for="categoryFilter" id="categoryFilterLabel">
+                    Select Category:
+                </label>
+
+                <select id="categoryFilter">
+
+                    <option value="all" id="allProductsOption">
+                        All Products
+                    </option>
+
+                    <option value="vegetables" id="vegetablesOption">
+                        Vegetables
+                    </option>
+
+                    <option value="fruits" id="fruitsOption">
+                        Fruits
+                    </option>
+
+                    <option value="dairy" id="dairyOption">
+                        Dairy Products
+                    </option>
+
+                    <option value="essentials" id="essentialsOption">
+                        Food Essentials
+                    </option>
+
+                    <option value="drinks" id="drinksOption">
+                        Drinks & Beverages
+                    </option>
+
+                    <option value="snacks" id="snacksOption">
+                        Snacks & Sweets
+                    </option>
+
+                    <option value="meat" id="meatOption">
+                        Meat, Chicken & Fish
+                    </option>
+
+                    <option value="household" id="householdOption">
+                        Household Products
+                    </option>
+
+                    <option value="bakery" id="bakeryOption">
+                        Bakery Products
+                    </option>
+
+                    <option value="personal-care" id="personalCareOption">
+                        Personal Care
+                    </option>
+
+                    <option value="baby-products" id="babyProductsOption">
+                        Baby Products
+                    </option>
+
+                    <option value="cleaning" id="cleaningOption">
+                        Cleaning Supplies
+                    </option>
+
+                    <option value="stationery" id="stationeryOption">
+                        Stationery & School Supplies
+                    </option>
+
+                    <option value="kitchen" id="kitchenOption">
+                        Kitchen Supplies
+                    </option>
+
+                    <option value="spices" id="spicesOption">
+                        Spices & Seasonings
+                    </option>
+
+                    <option value="frozen" id="frozenOption">
+                        Frozen Foods
+                    </option>
+
+                </select>
+
+            </section>
+
+        </section>
+
+        <!-- Shopping Cart -->
+        <section class="cart-section" id="cart">
+
+            <h2 id="cartHeading">
+                Shopping Cart 🛒
+            </h2>
+
+            <div id="cartItems">
+                <span id="emptyCartMessage">
+                    Your cart is empty.
+                </span>
+            </div>
+
+            <h3>
+                <span id="totalLabel">Total:</span>
+                <span id="cartTotal">0</span> AFN
+            </h3>
+
+            <button type="button" id="checkoutBtn">
+                Proceed to Checkout
+            </button>
+
+        </section>
+
+        <!-- Checkout Section -->
+        <section class="checkout-section" id="checkout">
+
+            <h2 id="customerInfoHeading">
+                Customer Information
+            </h2>
+
+            <form id="checkoutForm">
+
+                <label id="fullNameLabel" for="customerName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                >
+
+                <label id="phoneLabel" for="customerPhone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    maxlength="25"
+                    required
+                >
+
+                <label id="provinceLabel" for="province">
+                    Province
+                </label>
+
+                <select id="province" name="province" required>
+
+                    <option value="" id="selectProvinceOption">
+                        Select Province
+                    </option>
+
+                    <option value="Badakhshan">Badakhshan</option>
+                    <option value="Badghis">Badghis</option>
+                    <option value="Baghlan">Baghlan</option>
+                    <option value="Balkh">Balkh</option>
+                    <option value="Bamyan">Bamyan</option>
+                    <option value="Daykundi">Daykundi</option>
+                    <option value="Farah">Farah</option>
+                    <option value="Faryab">Faryab</option>
+                    <option value="Ghazni">Ghazni</option>
+                    <option value="Ghor">Ghor</option>
+                    <option value="Helmand">Helmand</option>
+                    <option value="Herat">Herat</option>
+                    <option value="Jowzjan">Jowzjan</option>
+                    <option value="Kabul">Kabul</option>
+                    <option value="Kandahar">Kandahar</option>
+                    <option value="Kapisa">Kapisa</option>
+                    <option value="Khost">Khost</option>
+                    <option value="Kunar">Kunar</option>
+                    <option value="Kunduz">Kunduz</option>
+                    <option value="Laghman">Laghman</option>
+                    <option value="Logar">Logar</option>
+                    <option value="Maidan Wardak">Maidan Wardak</option>
+                    <option value="Nangarhar">Nangarhar</option>
+                    <option value="Nimroz">Nimroz</option>
+                    <option value="Nuristan">Nuristan</option>
+                    <option value="Paktia">Paktia</option>
+                    <option value="Paktika">Paktika</option>
+                    <option value="Panjshir">Panjshir</option>
+                    <option value="Parwan">Parwan</option>
+                    <option value="Samangan">Samangan</option>
+                    <option value="Sar-e Pol">Sar-e Pol</option>
+                    <option value="Takhar">Takhar</option>
+                    <option value="Uruzgan">Uruzgan</option>
+
+                </select>
+
+                <label id="districtLabel" for="district">
+                    District
+                </label>
+
+                <input
+                    type="text"
+                    id="district"
+                    name="district"
+                    placeholder="Enter your district"
+                    autocomplete="address-level2"
+                    maxlength="100"
+                    required
+                >
+
+                <label id="villageLabel" for="village">
+                    Village
+                </label>
+
+                <input
+                    type="text"
+                    id="village"
+                    name="village"
+                    placeholder="Enter your village"
+                    maxlength="100"
+                    required
+                >
+
+                <label id="addressLabel" for="address">
+                    Detailed Address
+                </label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="Enter your complete address"
+                    autocomplete="street-address"
+                    maxlength="500"
+                    required
+                ></textarea>
+
+                <h3 id="deliveryLabel">
+                    Delivery: FREE
+                </h3>
+
+                <label id="paymentLabel" for="paymentMethod">
+                    Payment Method
+                </label>
+
+                <select
+                    id="paymentMethod"
+                    name="paymentMethod"
+                    required
+                >
+
+                    <option value="" id="choosePaymentOption">
+                        Choose Payment Method
+                    </option>
+
+                    <option value="Cash on Delivery" id="cashOption">
+                        Cash on Delivery
+                    </option>
+
+                    <option value="Mobile Money" id="mobileMoneyOption">
+                        Mobile Money
+                    </option>
+
+                    <option value="Bank Transfer" id="bankTransferOption">
+                        Bank Transfer
+                    </option>
+
+                </select>
+
+                <button type="submit" id="placeOrderBtn">
+                    Place Order
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <p>
+            Afghan Supermarket | Kabul, Afghanistan
+        </p>
+
+        <p>
+            &copy; 2026 Afghan Supermarket
+        </p>
+
+    </footer>
+
+    <!-- Order Success Popup -->
+    <div
+        id="successModal"
+        class="success-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="successTitle"
+    >
+
+        <div class="success-content">
+
+            <h2 id="successTitle">
+                🎉 Order Successful!
+            </h2>
+
+            <p id="successMessage">
+                Your order has been placed successfully.
+            </p>
+
+            <p id="yourOrderIdLabel">
+                Your Order ID:
+            </p>
+
+            <p id="successOrderId"></p>
+
+            <button type="button" id="copySuccessOrderBtn">
+                <span id="copyOrderLabel">
+                    Copy Order ID
+                </span>
+            </button>
+
+            <button type="button" id="whatsappOrderBtn">
+                Send Order via WhatsApp
+            </button>
+
+            <button type="button" id="printReceiptBtn">
+                🧾 Print Order Receipt
+            </button>
+
+            <button type="button" id="downloadReceiptBtn">
+                📥 Download Receipt as PDF
+            </button>
+
+            <button type="button" id="continueShoppingBtn">
+                <span id="continueShoppingLabel">
+                    Continue Shopping
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="Script.JS" defer></script>
+
+</body>
+
+</html>

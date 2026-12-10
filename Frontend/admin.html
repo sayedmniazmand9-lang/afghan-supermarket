@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Afghan Supermarket Admin Dashboard">
+
+    <title>Admin Dashboard | Afghan Supermarket</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>Afghan Supermarket</h2>
+        <p>Admin Panel</p>
+
+        <nav aria-label="Admin navigation">
+
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#orders">Orders</a>
+            <a href="#productList">Products</a>
+            <a href="#customers">Customers</a>
+            <a href="#reports">Reports</a>
+
+            <a href="#" id="logoutBtn" class="sidebar-link">
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <h1>Dashboard</h1>
+
+            <div>Welcome, Admin</div>
+
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p id="totalOrders">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Orders</h3>
+                <p id="pendingOrders">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Low Stock Products</h3>
+
+                <p id="lowStockProducts">0</p>
+
+                <button type="button" id="showLowStockBtn">
+                    View Low Stock Products
+                </button>
+
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <p id="totalCustomers">0</p>
+            </div>
+
+        </section>
+
+        <!-- Reports Section -->
+        <div id="reports">
+
+            <!-- Sales Statistics -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p id="totalRevenue">0 AFN</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed Orders</h3>
+                    <p id="completedOrders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Cancelled Orders</h3>
+                    <p id="cancelledOrders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Order Value</h3>
+                    <p id="averageOrderValue">0 AFN</p>
+                </div>
+
+            </section>
+
+            <!-- Monthly Sales Chart -->
+            <section class="stats-section">
+
+                <h2>Monthly Sales Performance</h2>
+
+                <div class="chart-container chart-large">
+                    <canvas id="monthlySalesChart"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Top-Selling Products -->
+            <section class="stats-section">
+
+                <h2>Top-Selling Products</h2>
+
+                <div class="chart-container chart-large">
+                    <canvas id="topProductsChart"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Payment Methods Report -->
+            <section class="stats-section">
+
+                <h2>Payment Methods Report</h2>
+
+                <div class="chart-container chart-medium">
+                    <canvas id="paymentMethodsChart"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Daily Sales Report -->
+            <section class="stats-section">
+
+                <h2>Daily Sales Report</h2>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Today's Sales</h3>
+                        <p id="todaySales">0 AFN</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Today's Orders</h3>
+                        <p id="todayOrders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Today's Average Order</h3>
+                        <p id="todayAverage">0 AFN</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Monthly Sales Report -->
+            <section class="stats-section">
+
+                <h2>Monthly Sales Report</h2>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>This Month's Sales</h3>
+                        <p id="monthlySales">0 AFN</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>This Month's Orders</h3>
+                        <p id="monthlyOrders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Monthly Average Order</h3>
+                        <p id="monthlyAverage">0 AFN</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Recent Orders -->
+        <section class="orders-section">
+
+            <h2>Recent Orders</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentOrders"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Add Product Section -->
+        <section class="add-product-section" id="products">
+
+            <h2>Add New Product</h2>
+
+            <form id="productForm">
+
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Product Name"
+                    maxlength="100"
+                    required
+                >
+
+                <select id="productCategory" required>
+
+                    <option value="">Select Category</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Dairy">Dairy</option>
+                    <option value="Food Essentials">Food Essentials</option>
+                    <option value="Drinks">Drinks & Beverages</option>
+                    <option value="Snacks">Snacks & Sweets</option>
+                    <option value="Meat">Meat, Chicken & Fish</option>
+                    <option value="Household">Household Products</option>
+                    <option value="Bakery">Bakery Products</option>
+                    <option value="Personal Care">Personal Care</option>
+                    <option value="Baby Products">Baby Products</option>
+                    <option value="Cleaning">Cleaning Supplies</option>
+                    <option value="Stationery">Stationery & School Supplies</option>
+                    <option value="Kitchen">Kitchen Supplies</option>
+                    <option value="Spices">Spices & Seasonings</option>
+                    <option value="Frozen">Frozen Foods</option>
+
+                </select>
+
+                <input
+                    type="number"
+                    id="productPrice"
+                    placeholder="Price in AFN"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="productImage"
+                    placeholder="Image URL"
+                >
+
+                <textarea
+                    id="productDescription"
+                    placeholder="Product Description"
+                    maxlength="1000"
+                ></textarea>
+
+                <input
+                    type="number"
+                    id="productStock"
+                    placeholder="Available Stock"
+                    min="0"
+                    step="1"
+                    required
+                >
+
+                <button type="submit">Add Product</button>
+
+            </form>
+
+        </section>
+
+        <!-- Products List Section -->
+        <section class="products-section" id="productList">
+
+            <h2>All Products</h2>
+
+            <!-- Inventory Report -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Stock Items</h3>
+                    <p id="totalStockItems">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Out of Stock</h3>
+                    <p id="outOfStockProducts">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Inventory Value</h3>
+                    <p id="inventoryValue">0 AFN</p>
+                </div>
+
+            </div>
+
+            <!-- Product Search -->
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search products by name..."
+            >
+
+            <!-- Category Filter -->
+            <select id="adminCategoryFilter">
+
+                <option value="all">All Categories</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Food Essentials">Food Essentials</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Meat">Meat</option>
+                <option value="Household">Household</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Personal Care">Personal Care</option>
+                <option value="Baby Products">Baby Products</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Spices">Spices</option>
+                <option value="Frozen">Frozen</option>
+
+            </select>
+
+            <!-- Product Sorting -->
+            <select id="adminSort">
+
+                <option value="default">Sort Products</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="name-desc">Name: Z–A</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="stock-asc">Stock: Low to High</option>
+
+            </select>
+
+            <!-- Products Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price (AFN)</th>
+                            <th>Stock</th>
+                            <th>Availability</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsTableBody">
+
+                        <tr>
+                            <td colspan="6">Products will appear here.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Orders Management -->
+        <section class="orders-section" id="orders">
+
+            <h2>Orders Management</h2>
+
+            <!-- Order Search -->
+            <input
+                type="text"
+                id="orderSearch"
+                placeholder="Search by Order ID, customer name or phone..."
+            >
+
+            <!-- Order Status Filter -->
+            <select id="orderStatusFilter">
+
+                <option value="all">All Orders</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+
+            </select>
+
+            <!-- Order Sorting -->
+            <select id="orderSort">
+
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+
+            </select>
+
+            <button type="button" id="exportOrdersBtn">
+                Export Orders to CSV
+            </button>
+
+            <!-- Orders Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Order Date</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Products</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+
+                        <tr>
+                            <td colspan="8">Orders will appear here.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Customer Management -->
+        <section class="orders-section" id="customers">
+
+            <h2>Customer Management</h2>
+
+            <input
+                type="text"
+                id="customerSearch"
+                placeholder="Search customers by name or phone number..."
+            >
+
+            <button type="button" id="exportCustomersBtn">
+                Export Customers to CSV
+            </button>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Phone Number</th>
+                            <th>Total Orders</th>
+                            <th>Total Spending (AFN)</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="customersTableBody">
+
+                        <tr>
+                            <td colspan="5">Customers will appear here.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js"></script>
+<script src="chart.umd.js" defer></script>
+<script src="admin.js" defer></script>
+
+</body>
+</html>

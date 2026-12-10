@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    color: #333;
+}
+
+.receipt {
+    max-width: 600px;
+    margin: auto;
+}
+
+h1, h2, p {
+    text-align: center;
+}
+
+h1 {
+    color: #198754;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #198754;
+}
+
+@media print {
+    button {
+        display: none;
+    }
+}
